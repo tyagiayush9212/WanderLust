@@ -1,0 +1,66 @@
+<style>
+    .btn-search {
+        background-color: #fe424d;
+        color: #fff;
+        border-radius: 25px;
+        padding: 0 1rem 0 1rem;
+
+    }
+    .btn-search:hover {
+        background-color: #fe424d;
+        color: #fff;
+    }
+
+    .btn-search i {
+        display: inline;
+        margin-right: 0.4rem;
+    }
+    .search-input {
+        border-radius: 25px;
+        padding : 0.5rem 3rem 0.5rem 3rem;
+        font-size: 1rem;
+    }
+</style>
+
+
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <div class="container-fluid">
+        <div class="icon-section">
+            <a class="navbar-brand" href="/"><ion-icon name="compass-outline"></ion-icon></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse position-relative" id="navbarNavAltMarkup">
+            <!-- Left Side -->
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+            </div>
+
+            <!-- Centered Search Bar -->
+            <div class="navbar-nav position-absolute start-50 translate-middle-x">
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2 search-input" type="search" placeholder="Search destinations" aria-label="Search">
+                    <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+                </form>
+            </div>
+
+            <!-- Right Side -->
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/listings/new">Airbnb your home</a>
+                <% if(!currentUser) {%>
+                    <a class="nav-link" href="/signup"><b>Sign Up</b></a>
+                    <a class="nav-link" href="/login"><b>Login</b></a>
+                    <% } %>
+                        <% if(currentUser) {%>
+                            <a class="nav-link" href="/logout"><b>Logout</b></a>
+                            <% } %>
+            </div>
+        </div>
+
+    </div>
+</nav>
